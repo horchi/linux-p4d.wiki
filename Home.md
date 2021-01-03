@@ -4,11 +4,16 @@
 
 ## Frequently asked Questions
 
-**1. Die Darstellung im Browser ist nicht richtig formatiert, Farben und Icons fehlen**
+**1. Was mache ich vor eine Support-anfrage im holzheizer-forum oder einem Issue bei github**
+  - lesen dieser FAQ
+  - prüfen auf Fehlermeldungen des p4d im syslog
+  - prüfen auf Fehlermeldungen an der Browser Konsole
+
+**2. Die Darstellung im Browser ist nicht richtig formatiert, Farben und Icons fehlen**
   - hilft ein Reload der Seite mit STRG-SHIFT-r 
   - ist der Link /var/lib/p4/stylesheet.css vorhanden?
     Wenn nicht diesen manuell anlegen: `ln -s /var/lib/p4/stylesheet-dark.css /var/lib/p4/stylesheet.css` und Seite neu laden
   - Browser Cache löschen
 
-**2. ...**
+**3. ...**
 
