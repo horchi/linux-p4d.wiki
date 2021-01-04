@@ -4,7 +4,7 @@
 
 ## Frequently asked Questions
 
-**1. Was mache ich vor eine Support-anfrage im holzheizer-forum oder einem Issue bei github**
+**1. Was mache ich vor eine Support-Anfrage im Holzheizer-Forum oder einem Issue bei github**
   - lesen dieser FAQ
   - lesen des README https://github.com/horchi/linux-p4d/blob/master/README.md
   - prüfen auf Fehlermeldungen des p4d im syslog
@@ -16,5 +16,5 @@
     Wenn nicht diesen manuell anlegen: `ln -s /var/lib/p4/stylesheet-dark.css /var/lib/p4/stylesheet.css` und Seite neu laden
   - Browser Cache löschen
 
-**3. ...**
+**3. ...Babelbernd**
 
