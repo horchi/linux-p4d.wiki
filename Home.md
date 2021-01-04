@@ -16,5 +16,5 @@
     Wenn nicht diesen manuell anlegen: `ln -s /var/lib/p4/stylesheet-dark.css /var/lib/p4/stylesheet.css` und Seite neu laden
   - Browser Cache löschen
 
-**3. ...Babelbernd**
+**3. ...**
 
