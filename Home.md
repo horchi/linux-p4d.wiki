@@ -20,7 +20,7 @@
 **3. Wie installiere ich den p4d**
   - Die einfachste Möglichkeit ist das fertige, für den Raspberry Pi gebaute, Debian (Raspbian Buster) Package zu verwenden.Hierzu muss nur Raspbian Buster auf eine SD Karte geflasht, diese gebootet und das Package nach dieser Anleitung installiert werden [install](https://github.com/horchi/linux-p4d#install), fertig.
 
-**4. Wie verhält es sich mit den Schreibzugriffen auf die SD Karte**
+**4. Wie verhält es sich mit den Schreibzugriffen auf die SD Karte (Raspberry PI)**
   - Da die SD Karten nur eine begrenzte Anzahl Schreibzyklen haben ist zu empfehlen diese so gering wie möglich zu halten.
     Hierzu kann man das Log Verzeichnis (/var/log/) auf ein tmpfs (RAM Disk) auslagern. 
     Des Weiteren ist es (aus meiner Sicht) nicht sinnvoll die Daten-Files der (MySQL/MAriaDB) Datenbank auf der SD Karte zu halten, entweder man betreibt die Datenbank auf einem Server im Haus oder lagert die Daten-Files auf eine USB SSD Platte aus. 
