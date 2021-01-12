@@ -18,6 +18,6 @@
   - da es zu Problemen mit den Internet Explorer kommen kann wird empfohlen, den Chrome- oder Firefox- Browser zu nutzen
 
 **3. Wie installiere ich den p4d**
-  - Die einfachste Möglichkeit ist das fertige, für den Raspberry Pi gebaute, Debian (Raspbian Buster) Package zu verwenden.Hierzu muss nur Raspbian Buster auf eine SD Karte geflasht, diese gebootet und das Package nach dieser Anleitung installiert werden [https://github.com/horchi/linux-p4d#install](install), fertig.
+  - Die einfachste Möglichkeit ist das fertige, für den Raspberry Pi gebaute, Debian (Raspbian Buster) Package zu verwenden.Hierzu muss nur Raspbian Buster auf eine SD Karte geflasht, diese gebootet und das Package nach dieser Anleitung installiert werden [install](https://github.com/horchi/linux-p4d#install), fertig.
 
 
