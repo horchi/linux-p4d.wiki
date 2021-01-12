@@ -1,4 +1,4 @@
-## Welcome to the linux-p4d wiki!
+## Welcome to the linux-p4d wiki
 
 ***
 
