@@ -26,3 +26,6 @@
     Des Weiteren ist es (aus meiner Sicht) nicht sinnvoll die Daten-Files der (MySQL/MAriaDB) Datenbank auf der SD Karte zu halten, entweder man betreibt die Datenbank auf einem Server im Haus oder lagert die Daten-Files auf eine USB SSD Platte aus. 
     Für beides (das tmpfs für die logs sowie auch das Auslagern der Daten-Files auf einen anderen Mount.Point) gibt es zahlreiche Anleitungen im Netz.
     
+**5. Formatierung der Fehler und Status Mails**
+  - Man kann das aussehen der HTML Mails in gewissen grenzen beeinflussen indem man die Datei /etc/p4d/mail-head.html anlegt.
+    Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man sie Style Definitionen (Farve, Formatierung der Tabelle, etc.) anpassen.
