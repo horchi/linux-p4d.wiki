@@ -28,4 +28,4 @@
     
 **5. Formatierung der Fehler und Status Mails**
   - Man kann das aussehen der HTML Mails in gewissen grenzen beeinflussen indem man die Datei /etc/p4d/mail-head.html anlegt.
-    Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man sie Style Definitionen (Farve, Formatierung der Tabelle, etc.) anpassen.
+    Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man die Style Definitionen wie Farbe, Formatierung der Tabelle, etc. anpassen.
