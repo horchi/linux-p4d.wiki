@@ -27,5 +27,4 @@
     Für beides (das tmpfs für die logs sowie auch das Auslagern der Daten-Files auf einen anderen Mount.Point) gibt es zahlreiche Anleitungen im Netz.
     
 **5. Formatierung der Fehler und Status Mails**
-  - Man kann das aussehen der HTML Mails in gewissen grenzen beeinflussen indem man die Datei /etc/p4d/mail-head.html anlegt.
-    Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man die Style Definitionen wie Farbe, Formatierung der Tabelle, etc. anpassen.
+  - Das Aussehen der HTML Mails kann in gewissen Grenzen angepasst werden, hierzu legt man die die Datei /etc/p4d/mail-head.html an, diese muss dann den vollständigen Mail Header enthalten. Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man die Style Definitionen wie Farbe, Formatierung der Tabelle, etc. anpassen.
