@@ -29,7 +29,7 @@
 **5. Wie kann ich die Formatierung der Fehler und Status Mails ändern**
   - Das Aussehen der HTML Mails kann in gewissen Grenzen angepasst werden, hierzu legt man die die Datei /etc/p4d/mail-head.html an, diese muss dann den vollständigen Mail Header enthalten. Hier [Mail Header](https://github.com/horchi/linux-p4d/blob/master/configs/mail-head.html) ist ein Beispiel welches dem Default entspricht. Darauf aufbauend kann man die Style Definitionen wie Farbe, Formatierung der Tabelle, etc. anpassen.
 
-** 6. Wie update ich p4d auf die neuste Version **
- 1) Backup erstellen
- 2) wget jwendel.de/p4d/install-deb.sh -O /tmp/install-deb.sh
- 3) sudo bash /tmp/install-deb.sh
+**6. Wie update ich p4d auf die neuste Version**
+1.  Backup erstellen
+2. `wget jwendel.de/p4d/install-deb.sh -O /tmp/install-deb.sh`
+3. `sudo bash /tmp/install-deb.sh`
