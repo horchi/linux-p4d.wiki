@@ -23,7 +23,7 @@
 **4. Wie verhält es sich mit den Schreibzugriffen auf die SD Karte (Raspberry PI)**
   - Da die SD Karten nur eine begrenzte Anzahl Schreibzyklen haben ist zu empfehlen diese so gering wie möglich zu halten.
     Hierzu kann man das Log Verzeichnis (/var/log/) auf ein tmpfs (RAM Disk) auslagern. 
-    Des Weiteren ist es (aus meiner Sicht) nicht sinnvoll die Daten-Files der (MySQL/MAriaDB) Datenbank auf der SD Karte zu halten, entweder man betreibt die Datenbank auf einem Server im Haus oder lagert die Daten-Files auf eine USB SSD Platte aus. 
+    Des Weiteren ist es (aus meiner Sicht) nicht sinnvoll die Daten-Files der (MySQL/MariaDB) Datenbank auf der SD Karte zu halten, entweder man betreibt die Datenbank auf einem Server im Haus oder lagert die Daten-Files auf eine USB SSD Platte aus. 
     Für beides (das tmpfs für die logs sowie auch das Auslagern der Daten-Files auf einen anderen Mount.Point) gibt es zahlreiche Anleitungen im Netz.
     
 **5. Wie kann ich die Formatierung der Fehler und Status Mails ändern**
