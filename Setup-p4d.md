@@ -9,7 +9,7 @@
 
 **2. MQTT-Anbindung**
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
-- wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (1 Minute vorher) geänderten Werte übergeben. 
+- wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
 dies kann so aussehen: 
 `p4d2mqtt/changes : msg.payload : Object`
 `id: "VA:0x15"`
