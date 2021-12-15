@@ -1,4 +1,6 @@
-## 1. Konfiguration der Dashboards
+## Dashboard
+
+**1. Konfiguration der Dashboards**
 
 - Durch Klick auf den Burger-Button kann man den Editiermodus aktivieren. Dazu selbst muss man nicht viel sagen. Den Titel des jeweiligen Dashboard kann man ändern und weitere Dashboard anlegen. 
 - Zusätzlich kann man im Feld 'Symbol' MDI Symbole verwenden, die als kleines Icon angezeigt werden. Ein Beispiel wie das Format aussehen muss: 'mdi:mdi-radiator'. 
@@ -6,7 +8,60 @@
 - Neben dem Textfeld zum Erstellen eines neuen Dashboards findet man einen Button, mit dem man ein neues Widget erzeugen kann. 
 - Die Widgets lassen sich einfach per Drag&Drop in der Reihenfolge ändern oder in den Papierkorb verschieben. 
 
-## 2. MQTT-Anbindung
+## Charts
+
+**1. Allgemeines über Charts**
+
+- Charts dienen perfekt bei der Fehlersuche und der Analyse um das beste Abbrandverhalten zu erzielen. 
+- per mouseover im Chart selbst werden alle angewählten Werte an der Mausposition angezeigt. 
+
+**2. Konfiguration der Charts** 
+
+- Es werden sämtliche Einstellungen im Chart gespeichert und beim nächsten Aufruf beibehalten. 
+- Man kann persönliche Lesezeichen erstellen indem man die gewünschten Werte in der Liste unten auswählt an und oben links auf das Symbol 'Lesezeichen hinzufügen' anklickt. Nun wird man nach einem Namen gefragt. Erstellte Lesezeichen können gelöscht werden indem man sie per Drag&Drop auf den Papierkorb zieht. 
+- Der Refresh-Button lässt das Chart automatisch aktualisieren. 
+- Unter dem Chart findet man Navigations-Buttons welche ein schnelles Vor- und Zurückspringen ermöglichen. 
+
+## Schema
+
+**1. Allgemeines über das Schema**
+
+- Das Schema ist ein Überblick der kompletten Anlage. In 'Setup'->'WEB-Interface'->'Schematische Darstellung' kann man vordefinierte Anlagen auswählen. 
+
+**2. Konfiguration des Schema** 
+
+- Wer sein eigenes Schema einfügen will kann es im Verzeichnis '/var/lib/p4d/img/schema' als .png ablegen und es anschließend in 'Setup'->'WEB-Interface'->'Schematische Darstellung' auswählen. 
+- Oben links findet man den 'Anpassen' Button, damit kommt man in den Editiermodus. Jetzt kann man sämtliche Werte per Drag&Drop verschieben. Ein Klick auf den Wert lässt weitere Einstellungen zu. In diesem nun geöffneten Fenster kann man per JavaScript eigene Funktionen einfügen. Hier ein kleines Beispiel um sich Bilder per JS anzeigen zu lassen: 
+`if (item.value == 5)`
+`"img/state/dark/state-fireoff.gif"`
+`else`
+`if (item.value == 3)`
+`"img/state/dark/state-fire.gif"`
+`else`
+`if (item.value == 6)`
+`"img/state/dark/state-dooropen.gif"`
+`else`
+`if (item.value == 4)`
+`"img/state/dark/state-firehold.gif"`
+
+- über den '+' Button kann man sich weitere Werte/Bilder/Texte anzeigen lassen
+
+## Service Menü
+
+**1. Allgemeines übers Service Menü**
+
+- Hier kann man sämtliche Einstellungen an die Heizung übergeben, die auch als 'Service-Betrieb' eingestellt werden können. Hier sollte man also schon wissen was man macht. 
+
+## Fehler 
+
+**Allgemeines über Fehler**
+- Hier sieht man alle Fehler, die von der Heizung kommen. 
+
+## Pellets
+
+## Setup
+**1. MQTT-Anbindung**
+
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
 dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH: 
