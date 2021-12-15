@@ -10,7 +10,7 @@
 **2. MQTT-Anbindung**
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
-dies kann so aussehen: 
+dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH: 
 `p4d2mqtt/changes : msg.payload : Object`
 `id: "VA:0x15"`
 `type: "VA"`
