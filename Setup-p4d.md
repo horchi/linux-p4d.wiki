@@ -2,11 +2,13 @@
 
 **1. Konfiguration der Dashboards**
 
-- Durch Klick auf den Burger-Button kann man den Editiermodus aktivieren. Dazu selbst muss man nicht viel sagen. Den Titel des jeweiligen Dashboard kann man ändern und weitere Dashboard anlegen. 
+- Durch Klick auf den Burger-Button kann man den Editiermodus aktivieren. Dazu selbst muss man nicht viel sagen. Den Titel des jeweiligen Dashboard kann man ändern und weitere Dashboards anlegen. 
 - Zusätzlich kann man im Feld 'Symbol' MDI Symbole verwenden, die als kleines Icon angezeigt werden. Ein Beispiel wie das Format aussehen muss: 'mdi:mdi-radiator'. 
 [Hier](https://pictogrammers.github.io/@mdi/font/6.5.95/) findet man eine Liste von Symbolen. 
-- Neben dem Textfeld zum Erstellen eines neuen Dashboards findet man einen Button, mit dem man ein neues Widget erzeugen kann. 
-- Die Widgets lassen sich einfach per Drag&Drop in der Reihenfolge ändern oder in den Papierkorb verschieben. 
+- Neben dem Textfeld zum Erstellen eines neuen Dashboards findet man einen Button, mit dem man ein neues Widget erzeugen kann (Viereck, Kreis, Dreieck, Plus) 
+- Spacer-Widget erstellt einen Platzhalter oder einen Zeilenumbruch zwischen den Widgets. 
+- Die Widgets lassen sich einfach per Drag&Drop in der Reihenfolge ändern. 
+- Wenn man sich im Editiermodus befindet findet man weitere Einstellungen eines Widgets wenn man auf dessen Titel klickt. Man kann entweder das Widget wieder löschen, Widget-Art auswählen (Text, Chart, Wert, ...) 
 
 ## Charts
 
