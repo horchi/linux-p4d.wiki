@@ -73,6 +73,11 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 `address: 21`  
 `value: 31.5`  
 
+### Einstellungen für das Wetter-Widget im Dashboard: 
+
+- Angabe von Längen- und Breitengrad im Format lat/long. [Hier](https://www.latlong.net/) ein einfaches Hilfsmittel, seine Koordinaten zu bestimmen. 
+- Openweathermap API Key: Um an einen API Key zu kommen muss man sich [hier](https://home.openweathermap.org/users/sign_up) ein kostenloses Konto anlegen. Im Anschluss ist auf der ['My API Keys'](https://home.openweathermap.org/api_keys) Seite der Key zu finden. 
+
 **2. IO Setup**
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
 - 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
