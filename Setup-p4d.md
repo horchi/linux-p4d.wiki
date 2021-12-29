@@ -5,10 +5,12 @@
 - Durch Klick auf den Burger-Button kann man den Editiermodus aktivieren. Dazu selbst muss man nicht viel sagen. Den Titel des jeweiligen Dashboard kann man ändern und weitere Dashboards anlegen. 
 - Zusätzlich kann man im Feld 'Symbol' MDI Symbole verwenden, die als kleines Icon angezeigt werden. Ein Beispiel wie das Format aussehen muss: 'mdi:mdi-radiator'. 
 [Hier](https://pictogrammers.github.io/@mdi/font/6.5.95/) findet man eine Liste von Symbolen. 
-- Neben dem Textfeld zum Erstellen eines neuen Dashboards findet man einen Button, mit dem man ein neues Widget erzeugen kann (Viereck, Kreis, Dreieck, Plus) 
+- Links neben dem Textfeld zum Erstellen eines neuen Dashboards findet man einen Button, mit dem man ein neues Widget erzeugen kann (Viereck, Kreis, Dreieck, Plus) 
+- Das Time-Widget ändert das Symbol zwischen Tag/Nacht. 
 - Spacer-Widget erstellt einen Platzhalter oder einen Zeilenumbruch zwischen den Widgets. 
 - Die Widgets lassen sich einfach per Drag&Drop in der Reihenfolge ändern. 
 - Wenn man sich im Editiermodus befindet findet man weitere Einstellungen eines Widgets wenn man auf dessen Titel klickt. Man kann entweder das Widget wieder löschen, Widget-Art auswählen (Text, Chart, Wert, ...) 
+- Den Editiermodus kann man durch klicken auf das 'X' oben links oder über den 'Burger Button -> Stop Setup' wieder beenden. 
 
 ## Charts
 
@@ -65,6 +67,15 @@
 
 ## Setup
 **1. Allgemeine Konfiguration**
+
+### Untermenüs im Reiter 'Allg. Konfiguration' 
+
+- Speichern: Aktuelle Einstellungen speichern
+- Reset Peaks: Rücksetzen der Ausschläge/Maximalwerte im Dashboard. Der höchste Wert seit letztem Reset wird als Text in den Widgets angezeit (nicht bei allen) 
+- Test Mail: Wenn die msmtp-Einstellungen richtig sind wird eine Testmail gesendet. Mehr dazu im [Git](https://github.com/horchi/linux-p4d#setup-and-configure-sending-mails)
+- Init Service Menü: Hiermit werden alle Einstellungen fürs Service Menü geladen. Dies MUSS bei Inbetriebnahme des p4d erfolgen. 
+- Init Sensoren: Wird benötigt um alle Ein- und Ausgänge ins IO Setup im p4d zu laden. Dies MUSS bei Inbetriebnahme des p4d erfolgen.
+
 ### MQTT
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
