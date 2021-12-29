@@ -60,8 +60,8 @@
 ## Pellets
 
 ## Setup
-**1. MQTT-Anbindung**
-
+**1. Allgemeine Konfiguration**
+### MQTT
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
 dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH: 
@@ -70,3 +70,17 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 `type: "VA"`
 `address: 21`
 `value: 31.5`
+
+**2. IO Setup**
+- Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
+- 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
+
+**3. User** 
+- Hier kann man neue Benutzer anlegen, löschen und deren Rechte verwalten. 
+
+**4. Sensor Alerts**
+- E-Mail Benachrichtigungen anlegen: Adresse wird hier in Dezimal angegeben. Inhalt kann folgende Variablen enthalten: 
+%time% für die Auslöseuhrzeit
+%title% für den im IO Setup angegebenen Sensornamen
+%value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte. 
+%weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden) 
