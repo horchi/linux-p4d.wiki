@@ -31,18 +31,20 @@
 **2. Konfiguration des Schema** 
 
 - Wer sein eigenes Schema einfügen will kann es im Verzeichnis '/var/lib/p4d/img/schema' als .png ablegen und es anschließend in 'Setup'->'WEB-Interface'->'Schematische Darstellung' auswählen. 
-- Oben links findet man den 'Anpassen' Button, damit kommt man in den Editiermodus. Jetzt kann man sämtliche Werte per Drag&Drop verschieben. Ein Klick auf den Wert lässt weitere Einstellungen zu. In diesem nun geöffneten Fenster kann man per JavaScript eigene Funktionen einfügen. Hier ein kleines Beispiel um sich Bilder per JS anzeigen zu lassen: 
-`if (item.value == 5)`
-`"img/state/dark/state-fireoff.gif"`
-`else`
-`if (item.value == 3)`
-`"img/state/dark/state-fire.gif"`
-`else`
-`if (item.value == 6)`
-`"img/state/dark/state-dooropen.gif"`
-`else`
-`if (item.value == 4)`
-`"img/state/dark/state-firehold.gif"`
+- Oben links findet man den 'Anpassen' Button, damit kommt man in den Editiermodus. Jetzt kann man sämtliche Werte per Drag&Drop verschieben. Ein Klick auf den Wert lässt weitere Einstellungen zu. In diesem nun geöffneten Fenster kann man per JavaScript eigene Funktionen einfügen. Hier ein kleines Beispiel um sich Bilder per JS anzeigen zu lassen:  
+`if (item.value == 5)`  
+`"img/state/dark/state-fireoff.gif"`  
+`else`  
+`if (item.value == 3)`  
+`"img/state/dark/state-fire.gif"`  
+`else`  
+`if (item.value == 6)`  
+`"img/state/dark/state-dooropen.gif"`  
+`else`  
+`if (item.value == 4)`  
+`"img/state/dark/state-firehold.gif"`  
+  
+[Hier ](https://www.w3schools.com/js/default.asp) gibt es genug Infos zum Thema JavaScript (nicht zu verwechseln mit 'Java')
 
 - über den '+' Button kann man sich weitere Werte/Bilder/Texte anzeigen lassen
 
@@ -64,12 +66,12 @@
 ### MQTT
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
-dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH: 
-`p4d2mqtt/changes : msg.payload : Object`
-`id: "VA:0x15"`
-`type: "VA"`
-`address: 21`
-`value: 31.5`
+dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:  
+`p4d2mqtt/changes : msg.payload : Object`  
+`id: "VA:0x15"`  
+`type: "VA"`  
+`address: 21`  
+`value: 31.5`  
 
 **2. IO Setup**
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
@@ -80,7 +82,7 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 
 **4. Sensor Alerts**
 - E-Mail Benachrichtigungen anlegen: Adresse wird hier in Dezimal angegeben. Inhalt kann folgende Variablen enthalten: 
-%time% für die Auslöseuhrzeit
-%title% für den im IO Setup angegebenen Sensornamen
-%value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte. 
-%weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden) 
+%time% für die Auslöseuhrzeit  
+%title% für den im IO Setup angegebenen Sensornamen  
+%value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte.  
+%weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
