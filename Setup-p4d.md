@@ -114,4 +114,4 @@ p4d2mqtt/changes : msg.payload
 - Gruppeneinteilung um MQTT Nachrichten zu gliedern. 
 
 **6. Syslog**
-- Hier wird die Logdatei mit den letzten x Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
+- Hier wird die Logdatei mit den letzten 150 Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
