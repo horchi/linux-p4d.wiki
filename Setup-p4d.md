@@ -36,17 +36,14 @@
 
 - Wer sein eigenes Schema einfügen will kann es im Verzeichnis '/var/lib/p4d/img/schema' als .png ablegen und es anschließend in 'Setup'->'WEB-Interface'->'Schematische Darstellung' auswählen. 
 - Oben links findet man den 'Anpassen' Button, damit kommt man in den Editiermodus. Jetzt kann man sämtliche Werte per Drag&Drop verschieben. Ein Klick auf den Wert lässt weitere Einstellungen zu. In diesem nun geöffneten Fenster kann man per JavaScript eigene Funktionen einfügen. Hier ein kleines Beispiel um sich Bilder per JS anzeigen zu lassen:  
-`if (item.value == 5)`  
-`"img/state/dark/state-fireoff.gif"`  
-`else`  
-`if (item.value == 3)`  
-`"img/state/dark/state-fire.gif"`  
-`else`  
-`if (item.value == 6)`  
-`"img/state/dark/state-dooropen.gif"`  
-`else`  
-`if (item.value == 4)`  
-`"img/state/dark/state-firehold.gif"`  
+`if (item.value == 5)
+   "img/state/dark/state-fireoff.gif"
+else if (item.value == 3)
+   "img/state/dark/state-fire.gif"
+else if (item.value == 6)
+   "img/state/dark/state-dooropen.gif"
+else if (item.value == 4)
+   "img/state/dark/state-firehold.gif"`
   
 [Hier ](https://www.w3schools.com/js/default.asp) gibt es genug Infos zum Thema JavaScript (nicht zu verwechseln mit 'Java')
 
