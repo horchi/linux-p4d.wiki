@@ -46,3 +46,6 @@
 5. bt                       //Backtrace erstellen
                         //Ergebnis rauskopieren
 6. quit                    //gdb beenden
+
+**9. Nach einem Update startet der p4d nicht mehr**
+1. Falls man von einer Version vor der 0.9.0 kommt, dauert das Einlesen der Datenbank bis zu 30 Minuten. Man kann dies im syslog überprüfen. 
