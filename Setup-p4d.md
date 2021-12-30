@@ -82,12 +82,15 @@ var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgang
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
 dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:  
-`p4d2mqtt/changes : msg.payload : Object`  
-`id: "VA:0x15"`  
-`type: "VA"`  
-`address: 21`  
-`value: 31.5`  
-
+```
+p4d2mqtt/changes : msg.payload
+{
+  id: "VA:0x15",
+  type: "VA",
+  address: 21,
+  value: 31.5
+}
+```
 ### Einstellungen für das Wetter-Widget im Dashboard: 
 
 - Angabe von Längen- und Breitengrad im Format lat/long. [Hier](https://www.latlong.net/) ein einfaches Hilfsmittel, seine Koordinaten zu bestimmen. 
