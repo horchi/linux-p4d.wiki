@@ -110,4 +110,4 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 
 -<a href="https://www.latlong.net/" target="_blank">Map</a>
 
-[link](https://www.latlong.net/){:target="_blank"}
+[Hello, world!](http://example.com/){target="_blank"}
