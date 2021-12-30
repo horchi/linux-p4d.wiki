@@ -38,3 +38,11 @@
 2. `wget jwendel.de/p4d/install-deb.sh -O /tmp/install-deb.sh`
 3. `sudo bash /tmp/install-deb.sh`
 
+**8. Wie erstelle ich ein Backtrace, falls der p4d regelmäßig abstürzt** 
+1. systemctl stop p4d       //Programm stoppen
+2. ulimit -c unlimited      //Set "core file size" unlimited
+3. p4d -t -n                //Programm starten mit   -n (don't daemonize) -t (log to stdout)
+4. gdb /usr/bin/p4d core    //Nach Absturz gdb laufen lassen
+5. bt                       //Backtrace erstellen
+                        //Ergebnis rauskopieren
+6. quit                    //gdb beenden
