@@ -108,4 +108,4 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 %value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte.  
 %weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
 
--<a href="http://example.com/" target="_blank">Hello, world!</a>
+-<a href="https://www.latlong.net/" target="_blank">Map</a>
