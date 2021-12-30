@@ -109,3 +109,5 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 %weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
 
 -<a href="https://www.latlong.net/" target="_blank">Map</a>
+
+[link](https://www.latlong.net/){:target="_blank"}
