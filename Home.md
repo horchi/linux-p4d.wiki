@@ -12,8 +12,8 @@
 
 **2. Die Darstellung im Browser ist nicht richtig formatiert, Farben und Icons fehlen**
   - hilft ein Reload der Seite mit STRG-SHIFT-r 
-  - ist der Link /var/lib/p4/stylesheet.css vorhanden?
-    Wenn nicht diesen manuell anlegen: `ln -s /var/lib/p4/stylesheet-dark.css /var/lib/p4/stylesheet.css` und Seite neu laden
+  - ist der Link /var/lib/p4d/stylesheet.css vorhanden?
+    Wenn nicht diesen manuell anlegen: `ln -s /var/lib/p4/stylesheet-dark.css /var/lib/p4d/stylesheet.css` und Seite neu laden
   - Browser Cache löschen
   - da es zu Problemen mit den Internet Explorer kommen kann wird empfohlen, den Chrome- oder Firefox- Browser zu nutzen
 
