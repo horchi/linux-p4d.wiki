@@ -7,7 +7,7 @@
 **1. Was mache ich vor eine Support-Anfrage im Holzheizer-Forum oder einem Issue bei github**
   - lesen dieser FAQ
   - lesen des README https://github.com/horchi/linux-p4d/blob/master/README.md
-  - prüfen auf Fehlermeldungen des p4d im syslog
+  - prüfen auf Fehlermeldungen des p4d im syslog und p4d.log
   - prüfen auf Fehlermeldungen an der Browser Konsole
 
 **2. Die Darstellung im Browser ist nicht richtig formatiert, Farben und Icons fehlen**
