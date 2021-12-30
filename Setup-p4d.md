@@ -50,7 +50,10 @@
   
 [Hier ](https://www.w3schools.com/js/default.asp) gibt es genug Infos zum Thema JavaScript (nicht zu verwechseln mit 'Java')
 
-- über den '+' Button kann man sich weitere Werte/Bilder/Texte anzeigen lassen
+- über den '+' Button kann man sich weitere Werte/Bilder/Texte anzeigen lassen. 
+- Unter 'Setup -> Images' können eigene Bilder hochgeladen werden. Diese kann man sich als Bild im Schema ergänzen und sich dazu sein eigenes Schema "basteln"
+- per JS Funktion getItem... kann man Werte eines anderen Sensors holen. Beispiel:  
+var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgangs 0x16
 
 ## Service Menü
 
