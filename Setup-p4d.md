@@ -112,4 +112,4 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 - Gruppeneinteilung um MQTT Nachrichten zu gliedern. 
 
 **6. Syslog**
-- Sehr hilfreich bei der Fehlersuche. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
+- Hier wird die Logdatei mit den letzten x Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
