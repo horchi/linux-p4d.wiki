@@ -107,7 +107,3 @@ dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:
 %title% für den im IO Setup angegebenen Sensornamen  
 %value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte.  
 %weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
-
--<a href="https://www.latlong.net/" target="_blank">Map</a>
-
-[Google](https://google.com" target="_blank)
