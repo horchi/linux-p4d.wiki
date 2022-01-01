@@ -25,6 +25,7 @@
 - Man kann persönliche Lesezeichen erstellen indem man die gewünschten Werte in der Liste unten auswählt an und oben links auf das Symbol 'Lesezeichen hinzufügen' anklickt. Nun wird man nach einem Namen gefragt. Erstellte Lesezeichen können gelöscht werden indem man sie per Drag&Drop auf den Papierkorb zieht. 
 - Der Refresh-Button lässt das Chart automatisch aktualisieren. 
 - Unter dem Chart findet man Navigations-Buttons welche ein schnelles Vor- und Zurückspringen ermöglichen. 
+- Für ein schnelles Ausblenden der Linien im Diagramm muss man nur auf seinen Namen klicken. Optional kann man auch den Haken unter dem Diagramm entfernen. 
 
 ## MQTT
 
