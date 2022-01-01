@@ -91,10 +91,25 @@ Wichtig!
 Die Adresse ("address") muss hier Dezimal angegeben werden!  
 Die ermittelte Adresse ("address") muss vorher von Hexadezimal in Dezimal umgerechnet werden.
 
-* Beispiel [Hier wird Adresse ("address") und Wert ("value") direkt im String angegeben]  
+* Beispiel 1 [Hier wird Adresse ("address") und Wert ("value") direkt im String angegeben]  
 Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
 ```
 mosquitto_pub -t p4d2mqtt/command -p 1883 -m '{ "command" : "parstore", "address" : 60, "value" : "480" }'
+```
+
+* Beispiel 2 [Hier wird Adresse ("address") und Wert ("value") als Variable im String übergeben]  
+Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
+```
+# Variablen für Mosquitto Message-String zuweisen
+MOS_ADDRESS_DEZ="60"
+MOS_VALUE="480"
+#
+# Mosquitto Message-String zusammenbauen
+MOS_PUB_MESSAGE=$(echo '{ "command" : "parstore", "address" : ${MOS_ADDRESS_DEZ}, "value" : "${MOS_VALUE}" }' | sed s/\${MOS_ADDRESS_DEZ}/${MOS_ADDRESS_DEZ}/g | sed s/\${MOS_VALUE}/${MOS_VALUE}/g)
+echo "MOS_PUB_MESSAGE: "${MOS_PUB_MESSAGE}
+#
+# Nun den Wert mit Mosquitto in die Fröling-Steuerung schreiben:
+mosquitto_pub -t p4d2mqtt/command -p 1883 -m "${MOS_PUB_MESSAGE}"
 ```
 
 * Vorher die Hex-Adresse des benötigten Parameter ermitteln:
