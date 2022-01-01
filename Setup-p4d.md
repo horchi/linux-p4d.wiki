@@ -26,6 +26,110 @@
 - Der Refresh-Button lässt das Chart automatisch aktualisieren. 
 - Unter dem Chart findet man Navigations-Buttons welche ein schnelles Vor- und Zurückspringen ermöglichen. 
 
+## MQTT
+
+### Mosquitto
+
+**Info zu Mosquitto**
+
+* Mosquitto ist ein MQTT-Broker.
+* Damit können Werte von der Fröling-Steuerung Lambdatronic 3200 gelesen und Parameter in die Fröling-Steuerung geschrieben werden.
+
+**Installation**
+```
+sudo apt install mosquitto mosquitto-clients -y
+```
+
+**Alle Sensoren aus p4d lesen**
+
+```
+mosquitto_sub -v -t p4d2mqtt/sensor/#
+```
+> Ergebnis (Beispiel):  
+```
+p4d2mqtt/sensor/Heizkreispumpe_0x0/state {"value": 1.0}
+p4d2mqtt/sensor/Kesseltemperatur_0x0/state {"value": 66.0}
+p4d2mqtt/sensor/Status/state {"value": "Betriebsbereit"}
+p4d2mqtt/sensor/Abgastemperatur_0x1/state {"value": 72.0}
+p4d2mqtt/sensor/Betriebsmodus/state {"value": "Automatik"}
+p4d2mqtt/sensor/Boardtemperatur_0x2/state {"value": 26.0}
+```
+
+**Einzelne Werte aus p4d lesen**
+
+* Kesseltemperatur_0x0 lesen:
+```
+mosquitto_sub -t p4d2mqtt/sensor/Kesseltemperatur_0x0/state
+```
+> Ergebnis (Beispiel):  
+```
+{"value": 70.0}
+```
+
+* Status lesen:
+```
+mosquitto_sub -t p4d2mqtt/sensor/Status/state
+
+```
+> Ergebnis (Beispiel):  
+```
+{"value": "Heizen"}
+```
+
+* Betriebsmodus lesen:
+```
+mosquitto_sub -t p4d2mqtt/sensor/Betriebsmodus/state
+```
+> Ergebnis (Beispiel):  
+```
+{"value": "Automatik"}
+```
+
+**Werte bestimmter Parameter in die Fröling-Steuerung Lambdatronic 3200 schreiben**
+
+Wichtig!  
+Die Adresse ("address") muss hier Dezimal angegeben werden!  
+Die ermittelte Adresse ("address") muss vorher von Hexadezimal in Dezimal umgerechnet werden.
+
+* Beispiel: Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
+```
+mosquitto_pub -t p4d2mqtt/command -p 1883 -m '{ "command" : "parstore", "address" : 60, "value" : "480" }'
+```
+
+* Vorher die Hex-Adresse des benötigten Parameter ermitteln:
+```
+p4 menu | grep "Start der 1. Pelletsbefüllung"
+```
+> Ergebnis (Beispiel):  
+```
+188) Address: 0x003c, parent: 0x0387, child: 0x0000; 'Start der 1. Pelletsbefüllung'
+453) Address: 0x003c, parent: 0x03b9, child: 0x0000; 'Start der 1. Pelletsbefüllung'
+```
+
+* Ermittelte Hex-Adresse "0x003c" in Dezimal umrechnen:
+```
+ADRESSE_Hex="0x003c"
+# Bei Hex-Adresse 0x entfernen:
+ADRESSE_Hex_ohne_0x=$(echo ${ADRESSE_Hex} | sed 's/0x//')
+# Klein- in Großbuchstaben umwandeln:
+ADRESSE_Hex_ohne_0x=$(echo "${ADRESSE_Hex_ohne_0x}" | tr '[:lower:]' '[:upper:]')
+# Adresse von Hexadezimal in Dezimal umrechnen:
+ADRESSE_DEZ=$(echo "obase=10; ibase=16; ${ADRESSE_Hex_ohne_0x}" | bc)
+echo "ADRESSE_DEZ: "${ADRESSE_DEZ}
+```
+> Ergebnis (Beispiel):  
+```
+ADRESSE_DEZ: 60
+```
+
+* Wert der Uhrzeit ermitteln:  
+_  
+Die Uhrzeit entspricht Minuten am Tag.  
+01:00 Uhr = 60  
+08:00 Uhr = 480  
+08:10 Uhr = 490  
+12:00 Uhr = 720
+
 ## Schema
 
 **1. Allgemeines über das Schema**
