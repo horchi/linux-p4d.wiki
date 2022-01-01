@@ -91,7 +91,8 @@ Wichtig!
 Die Adresse ("address") muss hier Dezimal angegeben werden!  
 Die ermittelte Adresse ("address") muss vorher von Hexadezimal in Dezimal umgerechnet werden.
 
-* Beispiel: Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
+* Beispiel:  
+Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
 ```
 mosquitto_pub -t p4d2mqtt/command -p 1883 -m '{ "command" : "parstore", "address" : 60, "value" : "480" }'
 ```
