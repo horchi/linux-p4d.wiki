@@ -7,3 +7,15 @@
 - added: Separate yAxis per unit for charts
 - added: Log level for weather request
 - change: Cleanup of mqtt log levels (only Mqtt is left)
+
+### 2021-12-30: Version 0.9.16
+- Change: MQTT settings merged in Setup
+
+### 2021-12-30:  version 0.9.15
+- fix: wrong Location on weather-widget
+
+### 2021-12-29:  version 0.9.14
+- added: Show Location on weather-widget in dashboard (on click)
+
+### 2021-12-29:  version 0.9.13
+- added: Show weather-widget in dashboard
