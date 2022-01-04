@@ -1,3 +1,10 @@
+### 2022-01-02: version 0.9.20
+
+- bugfix: Fixed config of sensor alter check
+- bugfix: Fixed chart view
+- change: Exclude weather data from db store
+- change: Moved init commands to separate setup page
+
 ### 2022-01-01: version 0.9.18
 
 - added: Show size, index-size and numbers of data records in tables (Setup -> System)
