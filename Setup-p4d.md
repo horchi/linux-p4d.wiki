@@ -216,7 +216,8 @@ p4d2mqtt/changes : msg.payload
 
 - Angabe von Längen- und Breitengrad im Format lat/long. [Hier](https://www.latlong.net/) ein einfaches Hilfsmittel, seine Koordinaten zu bestimmen. 
 - Openweathermap API Key: Um an einen API Key zu kommen muss man sich [hier](https://home.openweathermap.org/users/sign_up) ein kostenloses Konto anlegen. Im Anschluss ist auf der ['My API Keys'](https://home.openweathermap.org/api_keys) Seite der Key zu finden. 
-- Im IO Setup WEA:0x01 aktivieren. Danach kann im Dashboard das Widget ausgewählt werden. 
+- Im IO Setup WEA:0x01 aktivieren. Danach kann im Dashboard das Widget hinzugefügt werden. 
+- Hinweis: Die Vorhersage der kommenden 5 Tage (3 Stunden Raster) erhält man durch Klick auf das Wetter Widget im Dashboard
 
 ### IO Setup
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
