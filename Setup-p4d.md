@@ -189,7 +189,7 @@ var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgang
 ## Pellets
 
 ## Setup
-### 1. Allg. Konfiguration
+### Allg. Konfiguration
 
 **Untermenüs im Reiter 'Allg. Konfiguration'**
 
@@ -217,22 +217,22 @@ p4d2mqtt/changes : msg.payload
 - Angabe von Längen- und Breitengrad im Format lat/long. [Hier](https://www.latlong.net/) ein einfaches Hilfsmittel, seine Koordinaten zu bestimmen. 
 - Openweathermap API Key: Um an einen API Key zu kommen muss man sich [hier](https://home.openweathermap.org/users/sign_up) ein kostenloses Konto anlegen. Im Anschluss ist auf der ['My API Keys'](https://home.openweathermap.org/api_keys) Seite der Key zu finden. 
 
-### 2. IO Setup
+### IO Setup
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
 - 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
 
-### 3. User
+### User
 - Hier kann man neue Benutzer anlegen, löschen und deren Rechte verwalten. 
 
-### 4. Sensor Alerts
+### Sensor Alerts
 - E-Mail Benachrichtigungen anlegen: Adresse wird hier in Dezimal angegeben. Inhalt kann folgende Variablen enthalten: 
 %time% für die Auslöseuhrzeit  
 %title% für den im IO Setup angegebenen Sensornamen  
 %value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte.  
 %weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
 
-### 5. Baugruppen
+### Baugruppen
 - Gruppeneinteilung um MQTT Nachrichten zu gliedern. 
 
-### 6. Syslog
+### Syslog
 - Hier wird die Logdatei mit den letzten 150 Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
