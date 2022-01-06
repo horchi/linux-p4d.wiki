@@ -189,9 +189,9 @@ var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgang
 ## Pellets
 
 ## Setup
-**1. Allgemeine Konfiguration**
+### 1. Allg. Konfiguration
 
-### Untermenüs im Reiter 'Allg. Konfiguration' 
+**Untermenüs im Reiter 'Allg. Konfiguration'**
 
 - Speichern: Aktuelle Einstellungen speichern
 - Reset Peaks: Rücksetzen der Ausschläge/Maximalwerte im Dashboard. Der höchste Wert seit letztem Reset wird als Text in den Widgets angezeit (nicht bei allen) 
@@ -199,7 +199,7 @@ var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgang
 - Init Service Menü: Hiermit werden alle Einstellungen fürs Service Menü geladen. Dies MUSS bei Inbetriebnahme des p4d erfolgen. 
 - Init Sensoren: Wird benötigt um alle Ein- und Ausgänge ins IO Setup im p4d zu laden. Dies MUSS bei Inbetriebnahme des p4d erfolgen.
 
-### MQTT
+**MQTT Interface**
  - Im Reiter 'Setup'->'Allg. Konfiguration' findet man unter dem Menüpunkt 'MQTT Interface' Einstellungsmöglichkeiten damit der p4d per MQTT kommunizieren kann. 
 - wenn man seinen Client auf 'p4d2mqtt/changes' hören lässt, werden alle zum vorigen Sendezeitpunkt (Standard: 60s vorher) geänderten Werte übergeben. 
 dies kann so aussehen mit dem Beispiel für Vorlauf-Isttemperatur der FBH:  
@@ -212,27 +212,27 @@ p4d2mqtt/changes : msg.payload
   value: 31.5
 }
 ```
-### Einstellungen für das Wetter-Widget im Dashboard: 
+**Einstellungen für das Wetter-Widget im Dashboard**
 
 - Angabe von Längen- und Breitengrad im Format lat/long. [Hier](https://www.latlong.net/) ein einfaches Hilfsmittel, seine Koordinaten zu bestimmen. 
 - Openweathermap API Key: Um an einen API Key zu kommen muss man sich [hier](https://home.openweathermap.org/users/sign_up) ein kostenloses Konto anlegen. Im Anschluss ist auf der ['My API Keys'](https://home.openweathermap.org/api_keys) Seite der Key zu finden. 
 
-**2. IO Setup**
+### 2. IO Setup
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
 - 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
 
-**3. User** 
+### 3. User
 - Hier kann man neue Benutzer anlegen, löschen und deren Rechte verwalten. 
 
-**4. Sensor Alerts**
+### 4. Sensor Alerts
 - E-Mail Benachrichtigungen anlegen: Adresse wird hier in Dezimal angegeben. Inhalt kann folgende Variablen enthalten: 
 %time% für die Auslöseuhrzeit  
 %title% für den im IO Setup angegebenen Sensornamen  
 %value% für den Wert, den die angegebene Adresse zum Auslösezeitpunkt hatte.  
 %weburl% für den Link des UI (kann im Reiter 'Setup' hinterlegt werden)  
 
-**5. Baugruppen**
+### 5. Baugruppen
 - Gruppeneinteilung um MQTT Nachrichten zu gliedern. 
 
-**6. Syslog**
+### 6. Syslog
 - Hier wird die Logdatei mit den letzten 150 Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
