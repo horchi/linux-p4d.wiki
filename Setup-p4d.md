@@ -12,6 +12,12 @@
 - Wenn man sich im Editiermodus befindet findet man weitere Einstellungen eines Widgets wenn man auf dessen Titel klickt. Man kann entweder das Widget wieder löschen, Widget-Art auswählen (Text, Chart, Wert, ...) 
 - Den Editiermodus kann man durch klicken auf das 'X' oben links oder über den 'Burger Button -> Stop Setup' wieder beenden. 
 
+**2. Kioskmodus**
+
+Der Kioskmodus ist gemacht für Wandpanels. Damit ist die Anzeige optimiert indem die Schrift etwas größer ist und auch das Menü ausgeblendet wird. Aktiviert wird er durch die URL-Erweiterung '&Kiosk=1' wie zum Beispiel so: http://192.168.188.21:1111/index.html&kiosk=1
+
+
+
 ## Charts
 
 **1. Allgemeines über Charts**
