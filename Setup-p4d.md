@@ -228,6 +228,62 @@ p4d2mqtt/changes : msg.payload
 ### IO Setup
 - Es werden sämtliche von der Heizung kommenden Ein- und Ausgänge angezeigt. 'Aktiv' lässt den Wert im Dashboard/Schema anzeigen, 'Aufzeichnen' lässt den Wert als einen Verlauf in den Charts anzeigen. 
 - 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
+- Beispiele zum Einlesen von Sensorwerten, die in einer Datei zur Verfügung stehen.
+
+
+
+Den p4d kann man gut als Visualisierung für beliebige Sensoren nutzen, die mit der Heizung gar nichts zu tun haben, deren Werte aber in (Text-)Dateien oder in der Linux-Shell verfügbar sind.
+
+Ein Beispiel ist die Temperatur der CPU des lokalen Rechners, die auf Linux-Rechnern oft unter
+
+/sys/class/thermal/thermal_zone0/temp zur Verfügung steht.
+cat /sys/class/thermal/thermal_zone0/temp
+
+liefert dann z. B. 36000.
+
+Um p4d diesen Wert als "Sensor" mitzuteilen, erstellt man ein Sensor-Skript in /etc/p4d/scripts.d.
+
+z.B. hier CPU-Temp.sh (Endung .sh, als ausführbar markieren):
+
+Code
+#! /bin/bash
+temperature="$(< /sys/class/thermal/thermal_zone0/temp)"
+echo -n '{ "kind" : "value", "unit" : "°C", "value" : ' $(($temperature / 1000)) '}'
+exit 0
+Zum Testen führt man das Script am Shell-Prompt aus:
+
+>./CPU-Temp.sh
+
+{ "kind" : "value", "unit" : "°C", "value" : 37 }
+
+
+
+Wenn man mit Integer-Werten nicht zufrieden ist, kann man im Skript auch mit bc mit Fließkomma-Werten arbeiten.
+
+Das folgende Beispiel pressure.sh liest einen Bosch BMP180 Drucksensor aus:
+
+Code
+#! /bin/bash
+pressure="$(< /sys/bus/iio/devices/iio:device1/in_pressure_input)"
+echo -n '{ "kind" : "value", "unit" : "mBar", "value" : ' $(echo $pressure*10 | bc -l) '}'
+exit 0
+Ausgabe:
+
+>./pressure.sh
+
+{ "kind" : "value", "unit" : "mBar", "value" : 957.620000000 }
+
+
+
+Nachdem ein neues Skript erstellt ist, startet man den p4d mit
+
+#service restart p4d
+
+neu und aktiviert in Setup / IO Setup / Skripte den neu erschienenen Sensor.
+
+Nach dem Speichern, steht der Sensor im Setup des Dashboards zur Verfügung.
+
+
 
 ### User
 - Hier kann man neue Benutzer anlegen, löschen und deren Rechte verwalten. 
