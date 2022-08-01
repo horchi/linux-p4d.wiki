@@ -76,7 +76,6 @@ mosquitto_sub -t p4d2mqtt/sensor/Kesseltemperatur_0x0/state
 * Status lesen:
 ```
 mosquitto_sub -t p4d2mqtt/sensor/Status/state
-
 ```
 > Ergebnis (Beispiel):  
 ```
