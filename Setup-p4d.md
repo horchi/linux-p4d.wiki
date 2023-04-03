@@ -172,6 +172,13 @@ else if (item.value == 6)
 else if (item.value == 4)
    "img/state/dark/state-firehold.gif"
 ```
+- Hier noch ein Beispiel. Damit werden Pumpen on/off angezeigt:
+```
+if (item.value != 0)
+"img/icon/pump-up-on.gif"
+else
+"img/icon/pump-up-off.png"
+```
   
 [Hier ](https://www.w3schools.com/js/default.asp) gibt es genug Infos zum Thema JavaScript (nicht zu verwechseln mit 'Java')
 
