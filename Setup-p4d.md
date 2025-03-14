@@ -16,8 +16,6 @@
 
 Der Kioskmodus ist gemacht für Wandpanels. Damit ist die Anzeige optimiert indem die Schrift etwas größer ist und auch das Menü ausgeblendet wird. Aktiviert wird er durch die URL-Erweiterung '&Kiosk=1' wie zum Beispiel so: http://192.168.188.21:1111/index.html&kiosk=1
 
-
-
 ## Charts
 
 **1. Allgemeines über Charts**
@@ -37,23 +35,26 @@ Der Kioskmodus ist gemacht für Wandpanels. Damit ist die Anzeige optimiert inde
 
 ### Mosquitto
 
-**Info zu Mosquitto**
+#### Info zu Mosquitto
 
 * Mosquitto ist ein MQTT-Broker.
 * Damit können Werte von der Fröling-Steuerung Lambdatronic 3200 gelesen und Parameter in die Fröling-Steuerung geschrieben werden.
 
-**Installation**
-```
+#### Installation
+
+```bash
 sudo apt install mosquitto mosquitto-clients -y
 ```
 
-**Alle Sensoren aus p4d lesen**
+#### Alle Sensoren aus p4d lesen
 
-```
+```bash
 mosquitto_sub -v -t p4d2mqtt/sensor/#
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 p4d2mqtt/sensor/Heizkreispumpe_0x0/state {"value": 1.0}
 p4d2mqtt/sensor/Kesseltemperatur_0x0/state {"value": 66.0}
 p4d2mqtt/sensor/Status/state {"value": "Betriebsbereit"}
@@ -62,36 +63,45 @@ p4d2mqtt/sensor/Betriebsmodus/state {"value": "Automatik"}
 p4d2mqtt/sensor/Boardtemperatur_0x2/state {"value": 26.0}
 ```
 
-**Einzelne Werte aus p4d lesen**
+#### Einzelne Werte aus p4d lesen
 
 * Kesseltemperatur_0x0 lesen:
-```
+
+```bash
 mosquitto_sub -t p4d2mqtt/sensor/Kesseltemperatur_0x0/state
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 {"value": 70.0}
 ```
 
 * Status lesen:
-```
+
+```bash
 mosquitto_sub -t p4d2mqtt/sensor/Status/state
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 {"value": "Heizen"}
 ```
 
 * Betriebsmodus lesen:
-```
+
+```bash
 mosquitto_sub -t p4d2mqtt/sensor/Betriebsmodus/state
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 {"value": "Automatik"}
 ```
 
-**Werte bestimmter Parameter in die Fröling-Steuerung Lambdatronic 3200 schreiben**
+#### Werte bestimmter Parameter in die Fröling-Steuerung Lambdatronic 3200 schreiben
 
 Wichtig!  
 Die Adresse ("address") muss hier Dezimal angegeben werden!  
@@ -99,37 +109,43 @@ Die ermittelte Adresse ("address") muss vorher von Hexadezimal in Dezimal umgere
 
 * Beispiel 1 [Hier wird Adresse ("address") und Wert ("value") direkt im String angegeben]  
 Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
-```
-mosquitto_pub -t p4d2mqtt/command -p 1883 -m '{ "command" : "parstore", "address" : 60, "value" : "480" }'
+
+```bash
+mosquitto_pub -t p4d2mqtt/s3200/request -p 1883 -m '{ "command" : "parset", "address" : 60, "value" : "480" }'
 ```
 
 * Beispiel 2 [Hier wird Adresse ("address") und Wert ("value") als Variable im String übergeben]  
 Uhrzeit 8:00 Uhr beim Parameter "Start der 1. Pelletsbefüllung" schreiben:
-```
+
+```bash
 # Variablen für Mosquitto Message-String zuweisen
 MOS_ADDRESS_DEZ="60"
 MOS_VALUE="480"
 #
 # Mosquitto Message-String zusammenbauen
-MOS_PUB_MESSAGE=$(echo '{ "command" : "parstore", "address" : ${MOS_ADDRESS_DEZ}, "value" : "${MOS_VALUE}" }' | sed s/\${MOS_ADDRESS_DEZ}/${MOS_ADDRESS_DEZ}/g | sed s/\${MOS_VALUE}/${MOS_VALUE}/g)
+MOS_PUB_MESSAGE=$(echo '{ "command" : "parset", "address" : ${MOS_ADDRESS_DEZ}, "value" : "${MOS_VALUE}" }' | sed s/\${MOS_ADDRESS_DEZ}/${MOS_ADDRESS_DEZ}/g | sed s/\${MOS_VALUE}/${MOS_VALUE}/g)
 echo "MOS_PUB_MESSAGE: "${MOS_PUB_MESSAGE}
 #
 # Nun den Wert mit Mosquitto in die Fröling-Steuerung schreiben:
-mosquitto_pub -t p4d2mqtt/command -p 1883 -m "${MOS_PUB_MESSAGE}"
+mosquitto_pub -t p4d2mqtt/s3200/request -p 1883 -m "${MOS_PUB_MESSAGE}"
 ```
 
 * Vorher die Hex-Adresse des benötigten Parameter ermitteln:
-```
+
+```bash
 p4 menu | grep "Start der 1. Pelletsbefüllung"
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 188) Address: 0x003c, parent: 0x0387, child: 0x0000; 'Start der 1. Pelletsbefüllung'
 453) Address: 0x003c, parent: 0x03b9, child: 0x0000; 'Start der 1. Pelletsbefüllung'
 ```
 
 * Ermittelte Hex-Adresse "0x003c" in Dezimal umrechnen:
-```
+
+```bash
 ADRESSE_Hex="0x003c"
 # Bei Hex-Adresse 0x entfernen:
 ADRESSE_Hex_ohne_0x=$(echo ${ADRESSE_Hex} | sed 's/0x//')
@@ -139,13 +155,14 @@ ADRESSE_Hex_ohne_0x=$(echo "${ADRESSE_Hex_ohne_0x}" | tr '[:lower:]' '[:upper:]'
 ADRESSE_DEZ=$(echo "obase=10; ibase=16; ${ADRESSE_Hex_ohne_0x}" | bc)
 echo "ADRESSE_DEZ: "${ADRESSE_DEZ}
 ```
-> Ergebnis (Beispiel):  
-```
+
+* Ergebnis (Beispiel):
+
+```text
 ADRESSE_DEZ: 60
 ```
 
 * Wert der Uhrzeit ermitteln:  
-_  
 Die Uhrzeit entspricht Minuten am Tag.  
 01:00 Uhr = 60  
 08:00 Uhr = 480  
