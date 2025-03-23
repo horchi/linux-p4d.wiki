@@ -31,6 +31,11 @@ Der Kioskmodus ist gemacht für Wandpanels. Damit ist die Anzeige optimiert inde
 - Unter dem Chart findet man Navigations-Buttons welche ein schnelles Vor- und Zurückspringen ermöglichen. 
 - Für ein schnelles Ausblenden der Linien im Diagramm muss man nur auf seinen Namen klicken. Optional kann man auch den Haken unter dem Diagramm entfernen. 
 
+## Fehler 
+
+**Allgemeines über Fehler**
+- Hier sieht man alle Fehler, die von der Heizung kommen. 
+
 ## MQTT
 
 ### Mosquitto
@@ -210,14 +215,8 @@ var soll = getItem('VA:0x16'); // Variable 'soll' hat jetzt den Wert des Ausgang
 
 - Hier kann man sämtliche Einstellungen an die Heizung übergeben, die auch als 'Service-Betrieb' eingestellt werden können. Hier sollte man also schon wissen was man macht. 
 
-## Fehler 
-
-**Allgemeines über Fehler**
-- Hier sieht man alle Fehler, die von der Heizung kommen. 
-
-## Pellets
-
 ## Setup
+
 ### Allg. Konfiguration
 
 **Untermenüs im Reiter 'Allg. Konfiguration'**
@@ -253,8 +252,6 @@ p4d2mqtt/changes : msg.payload
 - 'Gruppe' dient als Gruppierung für MQTT Nachrichten. Diese Gruppen können im Reiter 'Baugruppen' angelegt werden. 
 - Beispiele zum Einlesen von Sensorwerten, die in einer Datei zur Verfügung stehen.
 
-
-
 Den p4d kann man gut als Visualisierung für beliebige Sensoren nutzen, die mit der Heizung gar nichts zu tun haben, deren Werte aber in (Text-)Dateien oder in der Linux-Shell verfügbar sind.
 
 Ein Beispiel ist die Temperatur der CPU des lokalen Rechners, die auf Linux-Rechnern oft unter
@@ -279,8 +276,6 @@ Zum Testen führt man das Script am Shell-Prompt aus:
 
 { "kind" : "value", "unit" : "°C", "value" : 37 }
 
-
-
 Wenn man mit Integer-Werten nicht zufrieden ist, kann man im Skript auch mit bc mit Fließkomma-Werten arbeiten.
 
 Das folgende Beispiel pressure.sh liest einen Bosch BMP180 Drucksensor aus:
@@ -296,8 +291,6 @@ Ausgabe:
 
 { "kind" : "value", "unit" : "mBar", "value" : 957.620000000 }
 
-
-
 Nachdem ein neues Skript erstellt ist, startet man den p4d mit
 
 #service restart p4d
@@ -305,8 +298,6 @@ Nachdem ein neues Skript erstellt ist, startet man den p4d mit
 neu und aktiviert in Setup / IO Setup / Skripte den neu erschienenen Sensor.
 
 Nach dem Speichern, steht der Sensor im Setup des Dashboards zur Verfügung.
-
-
 
 ### User
 - Hier kann man neue Benutzer anlegen, löschen und deren Rechte verwalten. 
@@ -323,3 +314,109 @@ Nach dem Speichern, steht der Sensor im Setup des Dashboards zur Verfügung.
 
 ### Syslog
 - Hier wird die Logdatei mit den letzten 150 Nachrichten angezeigt. Debugnachrichten können im Reiter 'Setup -> Allg. Konfiguration' unter 'Log Eloquence' an- und abwählen. 
+
+## Webseiten-Probleme
+
+### Schlechte Reaktionszeiten der Webseite
+
+Es gibt immer mal wieder Meldungen zu nicht bedienbarer Webseite.
+
+#### Beispiele
+
+* Webseite reagiert so gut wie nicht mehr.
+* Webseite wird erst gar nicht aufgebaut.
+* Webseite wird regelmäßig (z.B. jede Minute) neu aufgebaut.
+* Webseite zuckt regelmäßig (z.B. jede Minute). Sprich, sie ist meist kurz weg und dann wieder zu sehen.
+* Die Seite "Charts" ist regelmäßig (z.B. jede Minute) ohne Inhalt.
+
+#### Ursache eingrenzen
+
+Um die Ursache für schlechte Reaktionszeiten der Webseite einzugrenzen, gibt es einen weiteren Log Level "LoopTimings".
+
+Zur Fehlersuche bitte den Log Level "LoopTimings" aktivieren und prüfen.
+
+* Im WebIF Log Level "LoopTimings" aktivieren und speichern:  
+`Setup > Konfiguration > Daemon > Log Eloquence > LoopTimings`
+
+* p4d.log im WebIF auswählen:  
+`Setup > Syslog > System Log > p4d.log`
+
+* Im p4d.log sind folgende Einträge mit "duration" relevant:
+
+```text
+2025-03-19T17:56:54.373601+01:00 froelingp4d85 p4d: duration 'loop total' was (7310ms)
+2025-03-19T17:56:54.373492+01:00 froelingp4d85 p4d: duration 'afterUpdate' was (5664ms)
+2025-03-19T17:56:54.373223+01:00 froelingp4d85 p4d: duration 'P4d::calcStateDuration (as part of afterUpdate)' was (3018ms)
+2025-03-19T17:56:51.354549+01:00 froelingp4d85 p4d: duration 'P4d::updateErrors (as part of afterUpdate)' was (2645ms)
+2025-03-19T17:56:48.708562+01:00 froelingp4d85 p4d: duration 'updateInputs' was (1ms)
+2025-03-19T17:56:48.708109+01:00 froelingp4d85 p4d: duration 'storeSamples' was (139ms)
+2025-03-19T17:56:48.568958+01:00 froelingp4d85 p4d: duration 'process' was (0ms)
+2025-03-19T17:56:48.568840+01:00 froelingp4d85 p4d: duration 'updateScriptSensors' was (1ms)
+2025-03-19T17:56:48.557257+01:00 froelingp4d85 p4d: duration 'updateSensors' was (1494ms)
+2025-03-19T17:56:48.557048+01:00 froelingp4d85 p4d: duration 'P4d::updateSensors' was (1494ms)
+2025-03-19T17:56:47.063938+01:00 froelingp4d85 p4d: duration 'updateWeather' was (0ms)
+2025-03-19T17:56:47.063348+01:00 froelingp4d85 p4d: duration 'updateInputs' was (0ms)
+```
+
+Wenn 'loop total' größer als 5000ms (5 Sekunden) ist, dann läuft er in den Timeout.  
+Im Beispiel ist 'loop total' 7310ms (also gut 7 Sekunden).
+
+#### "LoopTimings"-Problem lösen
+
+Um das Problem zu lösen, kann man den Timeout von default 4 Sekunden auf 10 Sekunden stellen.
+
+Dazu in der Datei  
+`/var/lib/p4d/main.js`  
+den Default-Eintrag  
+`var pingTimeoutMs = 4000;`  
+auf  
+`var pingTimeoutMs = 10000;`  
+ändern.
+
+* Ablauf für nicht Linux-Erfahrene:
+
+```bash
+# Datei "main.js" sichern/kopieren
+sudo cp /var/lib/p4d/main.js /var/lib/p4d/main.js.orig
+ls -lh  /var/lib/p4d
+# Datei "main.js" editieren
+sudo nano /var/lib/p4d/main.js
+#
+# Datei-Inhalt:
+#----------
+// var pingTimeoutMs = 4000;
+var pingTimeoutMs = 10000;
+#----------
+
+# Dienst p4d – neu starten | Status anzeigen
+sudo systemctl restart p4d
+sudo systemctl status p4d
+
+# Ggf. Log prüfen
+sudo journalctl -u p4d -f
+# Abbruch mit Ctrl+C
+```
+
+#### Aufzeichnungs-Intervall, Historie, Aggregation
+
+Hier nochmals der Hinweis auf die Aggregation der Daten.
+Es sollte die Auflösung der Daten auf 60 Sekunden für die letzten 365 Tage genügen, für alle älteren Daten reicht eine Auflösung von 15 oder sogar mehr Minuten.
+
+* Im WebIF folgende Einstellungen prüfen und speichern:
+
+```text
+Setup > Konfiguration > Daemon
+```
+
+```text
+Intervall der Aufzeichnung: 60
+Historie [Tage]: 365
+Aggregate Intervall der historisierten Daten [m]: 15
+```
+
+![Screenshot_2025-03-18_11-28-27](https://github.com/user-attachments/assets/b1c8a9e4-e173-4f80-8afe-69cd822f74da)
+
+Grundsätzlich macht ein Intervall von unter 60 Sekunden wenig Sinn macht - so schnell ändern sich die Temperaturen auch nicht.
+Auch hat der Intervall eine zweifache Auswirkung auf die Performance.
+Zum einen kann er dazu führen, dass die Verarbeitung der Sensor-Daten nicht mehr endet (wenn er kleiner als 'loop total' ist).
+Zum anderen werden die einzelnen Schritte durch die vielen Messwerte in der Tabelle auch deutlich langsamer - vor allem, wenn die Datenbank auf einem langsamen System wie dem Raspberry Pi betrieben wird.
