@@ -174,6 +174,135 @@ Die Uhrzeit entspricht Minuten am Tag.
 08:10 Uhr = 490  
 12:00 Uhr = 720
 
+### Mosquitto Remotezugriff
+
+#### Infos
+
+<https://diyusthad.com/2025/01/mqtt-authentication-enabling-secure-remote-access-to-your-mosquitto-broker.html>
+
+<https://jmgandarias.com/industrial_informatics/mqtt/getting_started/part3_external_connections/#1-allow-external-connections>
+
+#### Konfiguration
+
+* Es werden zwei Listener verwendet:  
+  Port 1883 (lokal)  
+  Port 11883 (remote)
+
+##### 1. Passwort-Datei erstellen und berechtigen
+
+* Passwort-Datei erstellen.  
+  Wichtig!  
+  Parameter "-c" erstellt eine neue Passwort-Datei und überschreibt die alte Datei.  
+  Bei bereits vorhandener Passwort-Datei den Parameter "-c" weg lassen.  
+  Dann wird der User zusätzlich in die Passwort-Datei eingetragen.  
+  Das Passwort wird danach abgefragt.
+
+```bash
+sudo mosquitto_passwd -c /etc/mosquitto/passwd <username>
+```
+
+* Passwort-Datei berechtigen.  
+  Besitzer und Gruppe ändern.  
+  Rechte setzen, damit bei der Datei nur der Besitzer lesen|schreiben darf.
+
+```bash
+sudo chown mosquitto:mosquitto /etc/mosquitto/passwd
+```
+
+```bash
+sudo chmod 0600 /etc/mosquitto/passwd
+```
+
+* Datei prüfen:
+
+```bash
+ls -lh /etc/mosquitto/passwd
+```
+
+```bash
+sudo cat /etc/mosquitto/passwd
+```
+
+##### 2. Konfigurations-Datei erstellen
+
+```bash
+sudo nano /etc/mosquitto/conf.d/remote.conf
+```
+
+* Text in Datei einfügen:
+
+```text
+# Aktiviert getrennte Authentifizierungsregeln pro Listener
+per_listener_settings true
+
+# --- Listener 1: Nur Lokal (Ohne Passwort) ---
+# IPv4
+listener 1883 127.0.0.1
+allow_anonymous true
+# IPv6
+listener 1883 ::1
+allow_anonymous true
+
+# --- Listener 2: Extern & Abgesichert (Passwort) ---
+# Anderer Port
+# IPv4 und IPv6
+listener 11883
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+# IPv4
+# listener 11883 0.0.0.0
+# allow_anonymous false
+# password_file /etc/mosquitto/passwd
+# IPv6
+# listener 11883 ::
+# allow_anonymous false
+# password_file /etc/mosquitto/passwd
+```
+
+* Datei prüfen:
+
+```bash
+ls -lh /etc/mosquitto/conf.d/remote.conf
+```
+
+```bash
+cat /etc/mosquitto/conf.d/remote.conf
+```
+
+* Mosquitto service neu starten und prüfen:
+
+```bash
+sudo systemctl restart mosquitto.service
+sudo systemctl status mosquitto.service
+```
+
+* Port 1883 (lokal) und Port 11883 (remote) prüfen
+
+```bash
+sudo netstat -npl –tcp | grep 1883
+```
+
+* Ergebnis (Beispiel):
+
+```text
+tcp        0      0 127.0.0.1:1883          0.0.0.0:*               LISTEN      18786/mosquitto
+tcp        0      0 0.0.0.0:11883           0.0.0.0:*               LISTEN      18786/mosquitto
+tcp6       0      0 :::11883                :::*                    LISTEN      18786/mosquitto
+tcp6       0      0 ::1:1883                :::*                    LISTEN      18786/mosquitto
+```
+
+* Log-Datei anzeigen:
+
+```bash
+sudo tail -n 100 /var/log/mosquitto/mosquitto.log
+```
+
+* Log prüfen
+
+```bash
+sudo journalctl -u mosquitto -f
+```
+
 ## Schema
 
 **1. Allgemeines über das Schema**
