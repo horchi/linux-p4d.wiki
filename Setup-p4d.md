@@ -184,9 +184,14 @@ Die Uhrzeit entspricht Minuten am Tag.
 
 #### Konfiguration
 
-* Es werden zwei Listener verwendet:  
-  Port 1883 (lokal)  
-  Port 11883 (remote)
+Es werden zwei Listener verwendet:
+
+* Port 1883 (lokal)
+  * Zugriff nur lokal (127.0.0.1)
+  * **ohne** Kennwort
+* Port 11883 (remote)
+  * Zugriff von überall
+  * **mit** Kennwort
 
 ##### 1. Passwort-Datei erstellen und berechtigen
 
